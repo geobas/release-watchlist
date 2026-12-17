@@ -1,9 +1,9 @@
+use crate::models::WatchedRepository;
 use laravel::http::client;
+use laravel::model::create;
 use laravel::prelude::*;
 use laravel::view::View;
 use serde::{Deserialize, Serialize};
-use laravel::model::create;
-use crate::models::WatchedRepository;
 
 #[derive(Deserialize, Serialize)]
 struct Release {
