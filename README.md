@@ -7,7 +7,7 @@ A simple GitHub release watchlist built with Laravel Rust and SQLite. Add GitHub
 1. Clone the repository
 
    ```bash
-   git clone <your-repository-url>
+   git clone git@github.com:geobas/release-watchlist.git
    cd release-watchlist
    ```
 
