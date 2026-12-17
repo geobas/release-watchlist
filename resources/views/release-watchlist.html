@@ -7,6 +7,18 @@
 </head>
 <body>
     <h1>Laravel Rust Release Watchlist</h1>
+
+    <form method="POST" action="/repositories">
+        {{ csrf_field() }}
+        <label for="slug">GitHub repository</label>
+        <input id="slug" name="slug" value="{{ old('slug') }}"
+               placeholder="owner/repo" required>
+        <button type="submit">Add repository</button>
+        {% if error("slug") %}
+            <p>{{ error("slug") }}</p>
+        {% endif %}
+    </form>
+
     <ul>
         {% for row in rows %}
         <li>
