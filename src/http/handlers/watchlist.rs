@@ -22,15 +22,21 @@ struct WatchlistRow {
     release: Option<Release>,
 }
 
-async fn latest_release(repo: &str) -> Result<Release, client::Error> {
-    let url = format!("https://api.github.com/repos/{repo}/releases/latest");
+async fn latest_release(repo: &str) -> laravel::Result<Release> {
+    let key = format!("watchlist:release:{repo}");
 
-    client::get(url)
-        .accept("application/vnd.github+json")
-        .timeout(3.seconds())
-        .ensure_successful()
-        .await?
-        .json()
+    laravel::cache::remember(&key, 5.minutes(), async || {
+        let url = format!("https://api.github.com/repos/{repo}/releases/latest");
+        let release = client::get(url)
+            .accept("application/vnd.github+json")
+            .timeout(3.seconds())
+            .ensure_successful()
+            .await?
+            .json()?;
+
+        Ok(release)
+    })
+    .await
 }
 
 pub async fn index() -> View {
