@@ -11,10 +11,10 @@ A simple GitHub release watchlist built with Laravel Rust and SQLite. Add GitHub
    cd release-watchlist
    ```
 
-2. Enable SQLite in `Cargo.toml`
+2. Create .env file and generate an application key
 
-   ```toml
-   laravel-rust = { version = "0.3", features = ["database-sqlite", "redis", "sqs"] }
+   ```bash
+   cargo run -- key:generate
    ```
 
 3. Configure the database in `.env`
@@ -22,7 +22,6 @@ A simple GitHub release watchlist built with Laravel Rust and SQLite. Add GitHub
    ```env
    DB_CONNECTION=sqlite
    DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc
-   SESSION_DRIVER=database
    ```
 
 4. Run database migrations
