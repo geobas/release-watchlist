@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel Rust Release Watchlist</title>
+</head>
+<body>
+    <h1>Laravel Rust Release Watchlist</h1>
+    <ul>
+        {% for row in rows %}
+        <li>
+            <strong>{{ row.repo }}</strong>
+            {% if row.release %}
+                <a href="{{ row.release.html_url }}">{{ row.release.tag_name }}</a>
+                <time datetime="{{ row.release.published_at }}">
+                    {{ row.release.published_at }}
+                </time>
+            {% else %}
+                <span>Release unavailable</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
